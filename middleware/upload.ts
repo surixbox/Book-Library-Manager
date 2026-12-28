@@ -1,38 +1,40 @@
 import multer from "multer";
-
 import path from "path";
-
 import fs from "fs";
+import type { Request } from "express";
+import type { FileFilterCallback } from "multer";
 
-
-const uploadDir = "uploads/"
+const uploadDir = "uploads/";
 
 if (!fs.existsSync(uploadDir)) {
     fs.mkdirSync(uploadDir, { recursive: true });
 }
 
 const storage = multer.diskStorage({
-    destination: function (req, file, cb) {
-        cb(null, uploadDir)
+    destination: function (req: Request, file, cb) {
+        cb(null, uploadDir);
     },
-    filename: function (req, file, cb) {
+    filename: function (req: Request, file, cb) {
         const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1E9);
         const ext = path.extname(file.originalname);
         const name = path.basename(file.originalname, ext);
-        cb(null, name + "-" + uniqueSuffix + ext)
-
+        cb(null, name + "-" + uniqueSuffix + ext);
     }
-})
+});
 
-const fileFilter = (req, file, cb) => {
+const fileFilter = (
+    req: Request,
+    file: Express.Multer.File,
+    cb: FileFilterCallback
+): void => {
     const allowedMimeTypes = ["image/jpeg", "image/png", "image/gif", "image/webp"];
-    if (allowedMimeTypes.includes(file.mimetype)) {
-        cb(null, true)
-    } else {
-        cb(new Error("Only image files (PNG, JPEG, GIF, WEBP) are allowed"), false);
 
+    if (allowedMimeTypes.includes(file.mimetype)) {
+        cb(null, true);
+    } else {
+        cb(new Error("Only image files (PNG, JPEG, GIF, WEBP) are allowed"));
     }
-}
+};
 
 export const upload = multer({
     storage: storage,

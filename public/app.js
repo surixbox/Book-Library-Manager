@@ -1,4 +1,3 @@
-
 const API = "/api/books";
 
 const bookForm = document.getElementById("bookForm");
@@ -8,7 +7,6 @@ const message = document.getElementById("message");
 const formTitle = document.getElementById("formTitle");
 const submitBtn = document.getElementById("submitBtn");
 const coverImageInput = document.getElementById("coverImage");
-
 
 bookForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -115,7 +113,6 @@ function editBook(book) {
     submitBtn.textContent = "Update Book";
 
     coverImageInput.required = false;
-
     bookForm.dataset.editId = book._id;
 }
 
