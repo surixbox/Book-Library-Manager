@@ -1,6 +1,7 @@
-import mongoose, { Schema, Document } from "mongoose";
-
-interface IMovie extends Document{
+import mongoose from "mongoose";
+import { Schema } from "mongoose";
+import type { Document } from "mongoose";
+export interface IMovie extends Document {
     title: string;
     author: string;
     description: string;

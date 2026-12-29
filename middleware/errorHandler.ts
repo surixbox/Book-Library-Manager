@@ -1,16 +1,20 @@
-
 import type { Request, Response, NextFunction } from "express";
 
 const errorHandler = (
-    err: Error,
-    req: Request,
-    res: Response,
-    next: NextFunction
+  err: unknown,
+  req: Request,
+  res: Response,
+  next: NextFunction
 ): void => {
 
-    const statusCode = res.statusCode === 200 ? 500 : res.statusCode;
+  const error = err instanceof Error ? err : new Error("Internal Server Error");
 
-    res.status(statusCode).json({ success: false, message: err.message || "Internal Server Error"});
+  const statusCode: number = res.statusCode === 200 ? 500 : res.statusCode;
+
+  res.status(statusCode).json({
+    success: false,
+    message: error.message || "Internal Server Error",
+  });
 };
 
 export default errorHandler;

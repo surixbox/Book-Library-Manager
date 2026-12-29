@@ -1,14 +1,15 @@
-
 {
-  "compilerOptions": {
+  "compilerOptions":
+  {
     "rootDir": "./",
     "outDir": "./dist",
 
     "module": "nodenext",
-    "target": "esnext",
-    "types": ["node"],
+    "target": "ESNext",
 
+    "types": ["node"],
     "sourceMap": true,
+
     "declaration": false,
     "declarationMap": false,
 
@@ -17,9 +18,11 @@
 
     "strict": true,
     "verbatimModuleSyntax": true,
+
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
+
     "moduleDetection": "force",
-    "skipLibCheck": true
+    "skipLibCheck": true,
   }
 }
