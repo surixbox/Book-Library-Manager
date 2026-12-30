@@ -255,7 +255,7 @@ The image upload workflow includes:
 
 ## 👨‍💻 Author
 
-**Surya Kiran**
+**SURYAKIRAN U**
 
 B.E. Computer Science and Engineering Graduate
 
